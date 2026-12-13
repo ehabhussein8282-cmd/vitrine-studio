@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Velour — عيادة جلدية وليزر (نسخة تجريبية)</title>
+<meta name="theme-color" content="#FBF5F1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== الثيم: غيّر الألوان هنا بس والموقع كله يتغير ===== */
+:root{
+  --bg:#FBF5F1; --bg2:#F4E6DF; --ink:#3b2a2a; --muted:#7d6666;
+  --accent:#B76E79; --accent-l:#E9B8AA; --accent-d:#8c4a55; --gold:#C99A84;
+  --card:rgba(255,255,255,.55); --line:rgba(183,110,121,.22);
+  --grad:linear-gradient(135deg,#E9B8AA 0%,#B76E79 55%,#8c4a55 100%);
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Tajawal',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.8;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button{font-family:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+section{padding:70px 0 20px;position:relative}
+.eyebrow{font:700 11px var(--sans);letter-spacing:.32em;color:var(--accent);text-transform:uppercase}
+h2{font-family:var(--serif);font-size:clamp(34px,8.5vw,56px);line-height:1.1;margin:8px 0 10px;font-weight:700}
+h2 em{font-style:italic;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);max-width:560px;font-size:15.5px}
+.mk{display:inline-block;overflow:hidden;vertical-align:top;padding:.12em .06em .22em;margin:-.12em -.06em -.22em}
+.mk-in{display:inline-block;transform:translateY(115%);transition:transform 1s cubic-bezier(.2,.8,.15,1) .1s}
+.in .mk-in{transform:none}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+/* شريط التقدم + تنبيه التجربة */
+.prog{position:fixed;top:0;inset-inline:0;height:3px;background:var(--grad);transform:scaleX(0);transform-origin:100% 0;z-index:200}
+.demo-bar{background:#2b1f1f;color:#f6e3da;font-size:12.5px;text-align:center;padding:7px 12px;position:relative;z-index:150}
+/* nav */
+nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;gap:14px;padding:12px 18px;background:rgba(251,245,241,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font-family:var(--serif);font-size:26px;font-weight:700;letter-spacing:.14em;color:var(--accent-d)}
+.logo small{display:block;font:600 8.5px var(--sans);letter-spacing:.34em;color:var(--muted);margin-top:-6px}
+nav .links{margin-inline-start:auto;display:none;gap:22px;font-weight:600;font-size:14.5px}
+nav .links a:hover{color:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;border-radius:999px;padding:13px 26px;font:800 15px var(--sans);color:#fff;background:var(--grad);box-shadow:0 12px 28px rgba(183,110,121,.35);transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(183,110,121,.45)}
+.btn.o{background:none;color:var(--accent-d);border:1.5px solid var(--accent);box-shadow:none}
+nav .btn{margin-inline-start:auto;padding:9px 18px;font-size:13.5px}
+@media(min-width:820px){nav .links{display:flex}nav .btn{margin-inline-start:0}}
+/* hero */
+.hero{min-height:calc(100svh - 110px);display:flex;align-items:flex-end;padding:0;overflow:hidden;isolation:isolate}
+.hero-img{position:absolute;inset:0;z-index:-2;background:url("data:image/webp;base64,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") center/cover;animation:kb 24s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.08)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(251,245,241,.2) 0%,rgba(251,245,241,.1) 35%,rgba(251,245,241,.75) 75%,var(--bg) 100%)}
+.hero .wrap{padding-bottom:46px;padding-top:80px}
+.hero h1{font-family:var(--serif);font-size:clamp(44px,13vw,92px);line-height:1;color:var(--accent-d)}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero p{margin:14px 0 22px;max-width:520px;font-size:17px;color:#5b4545}
+.pill{display:inline-block;padding:6px 14px;border:1px solid var(--accent);border-radius:999px;font-size:12.5px;font-weight:700;color:var(--accent-d);background:rgba(255,255,255,.55);margin-bottom:16px;backdrop-filter:blur(6px)}
+.stars{position:absolute;inset:0;z-index:-1;pointer-events:none}
+/* glass cards */
+.grid{display:grid;gap:14px;margin-top:26px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.glass{background:linear-gradient(145deg,rgba(255,255,255,.75),rgba(255,255,255,.38));border:1px solid rgba(255,255,255,.9);border-radius:22px;box-shadow:0 14px 34px rgba(140,74,85,.12),inset 0 1px 0 #fff;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:20px 16px}
+.tr h3{font-size:19px;color:var(--accent-d);font-weight:800;margin:10px 0 4px}
+.tr p{font-size:13.5px;color:var(--muted);line-height:1.7}
+.tr .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--grad)}
+.tr .ic svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.price{margin-top:12px;font:800 15px var(--sans);color:var(--accent-d)}
+.price small{font-weight:500;color:var(--muted);font-size:12px}
+.tr .more{margin-top:12px;display:inline-block;font-size:13px;font-weight:700;color:var(--accent);cursor:pointer;background:none;border:0}
+/* offers */
+.offer{position:relative;overflow:hidden}
+.offer .tag{position:absolute;top:14px;inset-inline-end:-34px;transform:rotate(-40deg);background:var(--grad);color:#fff;font:800 11px var(--sans);padding:4px 40px}
+.offer h3{font-size:18px;color:var(--accent-d);margin:6px 0}
+.was{text-decoration:line-through;color:var(--muted);font-size:14px}
+.now{font:800 28px var(--serif);color:var(--accent-d)}
+/* doctor */
+.doc{display:grid;gap:18px;align-items:center}
+.avatar{width:120px;height:120px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font:700 44px var(--serif);color:#fff;box-shadow:0 14px 34px rgba(183,110,121,.4);margin-inline:auto}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;text-align:center}
+.stats b{display:block;font:800 22px var(--serif);color:var(--accent-d)}
+.stats span{font-size:11.5px;color:var(--muted)}
+.quote{font-style:italic;color:var(--accent-d);border-inline-start:3px solid var(--accent-l);padding-inline-start:12px;margin-top:12px}
+/* steps */
+.steps{counter-reset:s;display:grid;gap:12px;margin-top:24px}
+.step{display:flex;gap:14px;align-items:flex-start}
+.step::before{counter-increment:s;content:"0" counter(s);flex:0 0 46px;height:46px;border-radius:50%;display:grid;place-items:center;font:700 18px var(--serif);color:#fff;background:var(--grad)}
+.step h4{font-size:16.5px;color:var(--accent-d)}.step p{font-size:13.5px;color:var(--muted)}
+/* before/after */
+.ba{position:relative;height:300px;border-radius:22px;overflow:hidden;margin-top:24px;border:1px solid var(--line);user-select:none;touch-action:pan-y}
+.ba .p{position:absolute;inset:0;display:grid;place-items:center;font:700 13px var(--sans);color:#fff}
+.ba .b{background:linear-gradient(135deg,#8a6a64,#5c403d)}
+.ba .a{background:linear-gradient(135deg,#f3cfc3,#d99a8e);clip-path:inset(0 0 0 50%)}
+.ba .h{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.3)}
+.ba .h::after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--accent-d);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
+.note{font-size:12px;color:var(--muted);margin-top:8px}
+/* reviews */
+.rv p{font-size:14px;line-height:1.8}.rv b{display:block;margin-top:8px;color:var(--accent-d);font-size:13.5px}
+.rv .s{color:#d99a1c;letter-spacing:2px;font-size:13px}
+/* faq */
+.fq{border-bottom:1px solid var(--line)}
+.fq button{width:100%;background:none;border:0;text-align:start;padding:16px 2px;font:700 16px var(--sans);color:var(--ink);display:flex;justify-content:space-between;gap:10px;cursor:pointer}
+.fq button::after{content:"+";color:var(--accent);font-size:22px;transition:transform .3s}
+.fq.open button::after{transform:rotate(45deg)}
+.fq div{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s}
+.fq.open div{grid-template-rows:1fr}
+.fq div p{overflow:hidden;color:var(--muted);font-size:14.5px}
+.fq.open div p{padding-bottom:16px}
+/* booking */
+form{display:grid;gap:12px;margin-top:22px}
+label{font-weight:700;font-size:13.5px;color:var(--accent-d);display:grid;gap:5px}
+input,select,textarea{font:500 15px var(--sans);padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.8);color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent-l);border-color:var(--accent)}
+.hint{font-size:12px;color:#c0504d;min-height:1.2em}.hint.ok{color:#3c8f4f}
+.err{color:#c0504d;font-size:13px;min-height:1.2em}
+/* footer */
+footer{margin-top:60px;background:#2b1f1f;color:#f1ddd4;padding:44px 0 90px}
+footer .logo{color:#fff}
+footer ul{list-style:none;display:grid;gap:8px;margin-top:14px;font-size:14.5px}
+.pay{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.pay span{border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 12px;font-size:12.5px}
+/* floating wa */
+.wa{position:fixed;bottom:18px;left:18px;z-index:120;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 26px rgba(37,211,102,.45)}
+.wa svg{width:30px;height:30px;fill:#fff}
+@media (prefers-reduced-motion:reduce){.hero-img{animation:none}.mk-in{transform:none;transition:none}.reveal{opacity:1;transform:none;transition:none}}
+@media(min-width:820px){.g2.d{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.doc{grid-template-columns:200px 1fr}.steps{grid-template-columns:repeat(2,1fr)}}
+.g3{grid-template-columns:1fr}
+
+.skin{display:grid;gap:18px;margin-top:22px;align-items:center}
+.face{width:min(100%,260px);margin:0 auto;display:block;filter:drop-shadow(0 20px 30px rgba(140,74,85,.25))}
+.hs{cursor:pointer}.hs circle:nth-child(odd){fill:rgba(183,110,121,.18);stroke:#b76e79;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:hsp 2.2s ease-out infinite}
+.hs .d{fill:#b76e79;stroke:none;animation:none}.hs.on circle:nth-child(odd){fill:rgba(183,110,121,.45);stroke-width:3}
+@keyframes hsp{0%{transform:scale(.75);opacity:.9}100%{transform:scale(1.35);opacity:.45}}
+.sres{min-height:190px}.sres h3{font-size:22px;color:var(--accent-d);margin:6px 0}.sres p{color:var(--muted);font-size:14.5px}
+.sres .chips2{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}.sres .chips2 span{border:1px solid var(--accent);border-radius:999px;padding:3px 12px;font-size:12.5px;color:var(--accent-d);background:rgba(255,255,255,.6)}
+.sres.pop{animation:spop .45s cubic-bezier(.2,.8,.2,1)}@keyframes spop{from{opacity:.2;transform:translateY(12px) scale(.97)}}
+@media(min-width:820px){.skin{grid-template-columns:260px 1fr;gap:40px}}
+@media(prefers-reduced-motion:reduce){.hs circle,.sres.pop{animation:none}}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<div class="demo-bar">⚠️ نسخة تجريبية ببيانات وهمية للعرض فقط — العيادة والأسماء والأسعار والتقييمات مش حقيقية</div>
+<nav>
+  <a class="logo" href="#top">VELOUR<small>SKIN &amp; LASER</small></a>
+  <div class="links"><a href="#treatments">العلاجات</a><a href="#offers">العروض</a><a href="#doctor">الدكتورة</a><a href="#visit">الزيارة</a><a href="#faq">أسئلة</a></div>
+  <a class="btn" href="#book">احجز زيارة</a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-img" role="img" aria-label="صورة مؤقتة"></div>
+  <div class="wrap">
+    <span class="pill">عروض ديسمبر · خصم لحد 27%</span>
+    <h1>بشرتك في <em>إيد أمينة</em></h1>
+    <p>عيادة جلدية وليزر في مصر الجديدة. تشخيص صريح، علاج مدروس، ونتيجة تفرحك من غير مبالغة.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#book">احجز استشارة</a><a class="btn o" href="#treatments">شوف العلاجات</a></div>
+  </div>
+</header>
+
+<section id="treatments"><div class="wrap">
+  <div class="reveal"><p class="eyebrow">Treatments</p><h2><span class="mk"><span class="mk-in">علاجاتنا <em>وأسعارها</em></span></span></h2><p class="sub">أسعار واضحة من أول يوم. الاستشارة بتتخصم من العلاج.</p></div>
+  <div class="grid g2 d" id="trGrid"></div>
+</div></section>
+
+<section id="skin"><div class="wrap">
+  <div class="reveal"><p class="eyebrow">Skin check</p><h2><span class="mk"><span class="mk-in">إيه اللي <em>مضايقك؟</em></span></span></h2><p class="sub">اضغط على المكان اللي عايز تهتم بيه في وشك وشوف العلاج المناسب.</p></div>
+  <div class="skin reveal">
+    <svg class="face" viewBox="0 0 240 300" role="img" aria-label="وجه تفاعلي">
+      <defs><radialGradient id="fg1" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#f7dccf"/><stop offset="1" stop-color="#e5b3a3"/></radialGradient></defs>
+      <path d="M40 130c0-70 36-108 80-108s80 38 80 108c0 74-34 142-80 142S40 204 40 130z" fill="url(#fg1)" stroke="rgba(183,110,121,.4)" stroke-width="2"/>
+      <path d="M52 118c6-56 38-86 68-86s62 30 68 86c-14-30-34-44-68-44s-54 14-68 44z" fill="#8c4a55" opacity=".85"/>
+      <ellipse cx="90" cy="140" rx="12" ry="6" fill="#fff"/><ellipse cx="150" cy="140" rx="12" ry="6" fill="#fff"/><circle cx="90" cy="140" r="4" fill="#5a3a3a"/><circle cx="150" cy="140" r="4" fill="#5a3a3a"/>
+      <path d="M74 124q16-10 32 0M134 124q16-10 32 0" fill="none" stroke="#6b3b3b" stroke-width="3" stroke-linecap="round"/>
+      <path d="M120 150v34q-8 6-14 2M120 184q8 6 14 2" fill="none" stroke="rgba(140,74,85,.5)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M100 216q20 12 40 0q-20 6-40 0z" fill="#c9626f" stroke="#c9626f" stroke-width="3" stroke-linejoin="round"/>
+      <g class="hs" data-k="lines"><circle cx="120" cy="84" r="15"/><circle cx="120" cy="84" r="6" class="d"/></g>
+      <g class="hs" data-k="eyes"><circle cx="90" cy="158" r="13"/><circle cx="90" cy="158" r="5" class="d"/><circle cx="150" cy="158" r="13"/><circle cx="150" cy="158" r="5" class="d"/></g>
+      <g class="hs" data-k="spots"><circle cx="68" cy="190" r="14"/><circle cx="68" cy="190" r="5" class="d"/><circle cx="172" cy="190" r="14"/><circle cx="172" cy="190" r="5" class="d"/></g>
+      <g class="hs" data-k="hair"><circle cx="120" cy="206" r="11"/><circle cx="120" cy="206" r="4" class="d"/></g>
+      <g class="hs" data-k="acne"><circle cx="120" cy="248" r="15"/><circle cx="120" cy="248" r="6" class="d"/></g>
+    </svg>
+    <div class="sres glass" id="sres" aria-live="polite"><p class="eyebrow">اختار منطقة</p><h3>اضغط على نقطة في الوش</h3><p>هنقترح عليك العلاج المناسب، ومن غير التزام.</p></div>
+  </div>
+</div></section>
+<section id="offers"><div class="wrap">
+  <div class="reveal"><p class="eyebrow">December offers</p><h2><span class="mk"><span class="mk-in">عروض <em>ديسمبر</em></span></span></h2></div>
+  <div class="grid g3" id="ofGrid"></div>
+</div></section>
+
+<section id="doctor"><div class="wrap">
+  <div class="glass doc reveal">
+    <div class="avatar" aria-hidden="true">SA</div>
+    <div>
+      <p class="eyebrow">The doctor</p>
+      <h2 style="font-size:clamp(28px,7vw,42px)">د. سلمى <em>عادل</em></h2>
+      <p class="sub">استشارية الأمراض الجلدية والتناسلية. بتؤمن إن أحسن علاج هو اللي يناسب بشرتك إنت، مش اللي بيتعمل للكل.</p>
+      <p class="quote">"مش هنعملك جلسات مش محتاجها."</p>
+      <div class="stats"><div><b>14</b><span>سنة خبرة</span></div><div><b>8,200+</b><span>جلسة ليزر</span></div><div><b>4.9</b><span>تقييم</span></div></div>
+      <p class="note">أرقام وهمية للتجربة.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="visit"><div class="wrap">
+  <div class="reveal"><p class="eyebrow">The visit</p><h2><span class="mk"><span class="mk-in">زيارتك في <em>4 خطوات</em></span></span></h2></div>
+  <div class="steps reveal">
+    <div class="step"><div><h4>احجز على واتساب</h4><p>اختار الخدمة والميعاد وإحنا نأكد في دقايق.</p></div></div>
+    <div class="step"><div><h4>استشارة وفحص</h4><p>كشف كامل وخطة علاج واضحة بالأسعار قبل ما نبدأ.</p></div></div>
+    <div class="step"><div><h4>الجلسة</h4><p>جلسة مريحة بأجهزة معتمدة ومعقمة.</p></div></div>
+    <div class="step"><div><h4>متابعة</h4><p>تعليمات منزلية ومتابعة بعد الجلسة على واتساب.</p></div></div>
+  </div>
+</div></section>
+
+<section id="results"><div class="wrap">
+  <div class="reveal"><p class="eyebrow">Results</p><h2><span class="mk"><span class="mk-in">نتايج <em>حقيقية</em></span></span></h2><p class="sub">اسحب لتقارن قبل وبعد.</p></div>
+  <div class="ba reveal" id="ba"><div class="p b">قبل (صورة مؤقتة)</div><div class="p a" id="baA">بعد (صورة مؤقتة)</div><div class="h" id="baH"></div><input type="range" min="0" max="100" value="50" id="baR" aria-label="قارن قبل وبعد"></div>
+  <p class="note">مكان صور حقيقية بإذن المرضى. النتايج بتختلف من شخص لشخص.</p>
+</div></section>
+
+<section id="reviews"><div class="wrap">
+  <div class="reveal"><p class="eyebrow">Reviews</p><h2><span class="mk"><span class="mk-in">آراء <em>المرضى</em></span></span></h2></div>
+  <div class="grid g3" id="rvGrid"></div>
+  <p class="note">آراء تجريبية.</p>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <div class="reveal"><p class="eyebrow">FAQ</p><h2><span class="mk"><span class="mk-in">أسئلة <em>شائعة</em></span></span></h2></div>
+  <div id="fqList" style="margin-top:14px"></div>
+</div></section>
+
+<section id="book"><div class="wrap">
+  <div class="glass reveal">
+    <p class="eyebrow">Book a visit</p><h2 style="font-size:clamp(28px,7vw,42px)">احجز <em>زيارتك</em></h2>
+    <p class="sub">املا البيانات وهيفتح عندك واتساب برسالة جاهزة.</p>
+    <form id="bkForm" novalidate>
+      <label>الاسم<input id="bkName" maxlength="60" autocomplete="name"></label>
+      <label>رقم الموبايل<input id="bkPhone" type="tel" inputmode="numeric" dir="ltr" autocomplete="tel" placeholder="01xxxxxxxxx"><span class="hint" id="bkHint"></span></label>
+      <label>الخدمة<select id="bkSrv"></select></label>
+      <label>الميعاد المفضل<input id="bkDate" type="date"></label>
+      <label>ملاحظات (اختياري)<textarea id="bkNote" rows="2" maxlength="300"></textarea></label>
+      <p class="err" id="bkErr"></p>
+      <button class="btn" type="submit">ابعت الحجز على واتساب</button>
+    </form>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="logo">VELOUR<small>SKIN &amp; LASER</small></div>
+  <ul><li>📍 22 شارع الأهرام، كوربة، مصر الجديدة (عنوان تجريبي)</li><li>🕚 السبت للخميس · 11ص – 9م · الجمعة إجازة</li><li>📞 رقم الحجز: <span dir="ltr" id="ftPhone"></span></li></ul>
+  <div class="pay"><span>InstaPay</span><span>Vodafone Cash</span><span>كاش / كارت</span><span>تقسيط 3 شهور على الباقات</span></div>
+  <p style="margin-top:18px;font-size:12px;opacity:.6">نسخة تجريبية للعرض.</p>
+</div></footer>
+
+<a class="wa" id="waFloat" target="_blank" rel="noopener" aria-label="واتساب"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.200 2.200 1.300.3.1.4.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.900.9c.3.1.5.2.5.3.1.2.1.7-.1 1.300z"/></svg></a>
+
+<script>
+/* ===== بيانات العيادة: غيّرها هنا (ده الجزء اللي بيتبدّل مع كل عميل) ===== */
+const CFG = {
+  wa: '201112645805',                      // رقم واتساب الحجز (تجريبي)
+  treatments: [
+    { n:'إزالة الشعر بالليزر', d:'ليزر دايود آمن لكل الأنواع، من غير ألم تقريبًا.', p:'من 1,200 ج.م', u:'للمنطقة/الجلسة', i:'<path d="M12 2v6M12 22v-6M2 12h6M22 12h-6M5 5l4 4M19 19l-4-4M19 5l-4 4M5 19l4-4"/>' },
+    { n:'هيدرافيشل', d:'تنظيف عميق وترطيب ونضارة فورية من أول جلسة.', p:'من 3,200 ج.م', u:'للجلسة', i:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"/>' },
+    { n:'فيلر وبوتوكس', d:'لمسات طبيعية تحافظ على ملامحك.', p:'بالاستشارة', u:'حسب الحالة', i:'<path d="M5 19L19 5M14 5h5v5M5 14v5h5"/>' },
+    { n:'حب الشباب والآثار', d:'برنامج علاجي متكامل للبشرة الدهنية والآثار.', p:'من 2,400 ج.م', u:'للجلسة', i:'<circle cx="12" cy="12" r="8"/><circle cx="9" cy="10" r="1"/><circle cx="15" cy="11" r="1"/><circle cx="11" cy="15" r="1"/>' }
+  ],
+  offers: [
+    { t:'ليزر الرجلين كاملة', s:'6 جلسات', was:13500, now:9900 },
+    { t:'هيدرافيشل مع LED', s:'جلسة واحدة', was:3600, now:2750 },
+    { t:'باقة العروسة', s:'3 زيارات', was:9800, now:7500 }
+  ],
+  reviews: [
+    { n:'منى ك.', t:'الكشف كان صريح وما حسيتش إنهم بيحاولوا يبيعوني جلسات زيادة.' },
+    { n:'ياسمين ر.', t:'المكان نضيف والمواعيد منضبطة، والنتيجة أحسن من توقعي.' },
+    { n:'هبة م.', t:'الدكتورة شرحت كل خطوة وكلمتني بعد الجلسة تتطمن.' }
+  ],
+  faq: [
+    ['هل الليزر مؤلم؟','الإحساس بسيط وبيختلف حسب المنطقة، والجهاز بيبرّد الجلد وإنت بتتعامل معاه.'],
+    ['كام جلسة محتاج؟','بتختلف حسب نوع الشعر والمنطقة، وبنحددها بعد الكشف في الاستشارة.'],
+    ['الاستشارة بكام؟','750 ج.م، وبتتخصم من سعر العلاج لو بدأت في نفس الشهر.'],
+    ['بتقسّطوا؟','أيوه، تقسيط 3 شهور على الباقات.'],
+    ['ينفع أغيّر ميعادي؟','طبعًا، كلمنا على واتساب قبلها بـ24 ساعة.']
+  ]
+};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const waLink=t=>'https://wa.me/'+CFG.wa+'?text='+encodeURIComponent(t);
+$('#waFloat').href=waLink('السلام عليكم 👋 عايز أحجز استشارة'); $('#ftPhone').textContent='+'+CFG.wa.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})$/,'$1 $2 $3 $4');
+/* الأقسام من البيانات */
+$('#trGrid').innerHTML=CFG.treatments.map((x,i)=>`<div class="glass tr reveal" style="transition-delay:${i*80}ms"><div class="ic"><svg viewBox="0 0 24 24">${x.i}</svg></div><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p><div class="price">${esc(x.p)} <small>${esc(x.u)}</small></div><button class="more" data-srv="${esc(x.n)}">احجز الخدمة ←</button></div>`).join('');
+$('#ofGrid').innerHTML=CFG.offers.map((o,i)=>`<div class="glass offer reveal" style="transition-delay:${i*90}ms"><span class="tag">-${Math.round((1-o.now/o.was)*100)}%</span><h3>${esc(o.t)}</h3><p class="sub" style="font-size:13px">${esc(o.s)}</p><div class="was">${o.was.toLocaleString('en')} ج.م</div><div class="now">${o.now.toLocaleString('en')} <small style="font:600 14px var(--sans)">ج.م</small></div><button class="btn" style="margin-top:12px;width:100%" data-srv="${esc(o.t)}">احجز العرض</button></div>`).join('');
+$('#rvGrid').innerHTML=CFG.reviews.map((r,i)=>`<div class="glass rv reveal" style="transition-delay:${i*90}ms"><div class="s">★★★★★</div><p>${esc(r.t)}</p><b>${esc(r.n)}</b></div>`).join('');
+$('#fqList').innerHTML=CFG.faq.map(q=>`<div class="fq reveal"><button type="button">${esc(q[0])}</button><div><p>${esc(q[1])}</p></div></div>`).join('');
+$('#bkSrv').innerHTML='<option value="">اختار الخدمة</option>'+CFG.treatments.map(x=>`<option>${esc(x.n)}</option>`).join('')+CFG.offers.map(x=>`<option>عرض: ${esc(x.t)}</option>`).join('');
+/* حركة الظهور */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+$$('.reveal').forEach(el=>io.observe(el));
+$$('h2').forEach(h=>{const w=h.closest('.reveal')||h.parentElement;w.classList.add('reveal');io.observe(w)});
+/* شريط التقدم */
+const pr=$('#prog');addEventListener('scroll',()=>{const m=document.documentElement.scrollHeight-innerHeight;pr.style.transform='scaleX('+(m>0?Math.min(1,scrollY/m):0)+')'},{passive:true});
+/* أسئلة */
+document.addEventListener('click',e=>{const f=e.target.closest('.fq button');if(f){const p=f.parentNode;const o=p.classList.contains('open');$$('.fq').forEach(x=>x.classList.remove('open'));if(!o)p.classList.add('open')}
+ const b=e.target.closest('[data-srv]');if(b){const s=$('#bkSrv');const v=b.dataset.srv;[...s.options].forEach(o=>{if(o.text===v||o.text==='عرض: '+v)s.value=o.value});location.hash='book'}});
+/* قبل/بعد */
+$('#baR').addEventListener('input',e=>{const v=e.target.value;$('#baA').style.clipPath='inset(0 0 0 '+v+'%)';$('#baH').style.left=v+'%'});
+/* رقم الموبايل: تنضيف تلقائي */
+const norm=v=>{let d=String(v||'').replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/\D/g,'');if(d.startsWith('0020'))d='0'+d.slice(4);else if(d.startsWith('20')&&d.length>=12)d='0'+d.slice(2);else if(d.length===10&&d[0]==='1')d='0'+d;return d.slice(0,11)};
+const ph=$('#bkPhone'),hint=$('#bkHint');
+['input','blur','paste'].forEach(ev=>ph.addEventListener(ev,()=>setTimeout(()=>{const v=norm(ph.value);ph.value=v;const ok=/^01[0-9]{9}$/.test(v);hint.className='hint'+(ok?' ok':'');hint.textContent=ok?'✓ الرقم صح':(v?'ناقص '+(11-v.length)+' رقم':'')},0)));
+$('#bkDate').min=new Date().toISOString().slice(0,10);
+const cell=v=>{v=String(v||'');return /^[=+\-@\t\r]/.test(v)?"'"+v:v};
+$('#bkForm').addEventListener('submit',e=>{e.preventDefault();const n=$('#bkName').value.trim(),p=norm(ph.value),s=$('#bkSrv').value,d=$('#bkDate').value,t=$('#bkNote').value.trim(),er=$('#bkErr');
+ if(n.length<3)return er.textContent='اكتب الاسم (3 حروف على الأقل).';
+ if(!/^01[0-9]{9}$/.test(p))return er.textContent='رقم الموبايل لازم 11 رقم ويبدأ بـ 01.';
+ if(!s)return er.textContent='اختار الخدمة.';
+ er.textContent='';
+ const msg='السلام عليكم 👋\nطلب حجز من الموقع\nالاسم: '+cell(n)+'\nالموبايل: '+p+'\nالخدمة: '+s+(d?'\nالميعاد: '+d:'')+(t?'\nملاحظات: '+cell(t):'');
+ const w=window.open(waLink(msg),'_blank');if(w){try{w.opener=null}catch(_){}}else location.href=waLink(msg)});
+
+/* ===== حلّل بشرتك ===== */
+(function(){const MAP={
+ lines:['خطوط التعبير','خطوط الجبهة وحوالين العين بتتعالج بلمسات طبيعية تحافظ على ملامحك.',['بوتوكس','فيلر'],'فيلر وبوتوكس'],
+ eyes:['هالات وانتفاخ','تعب حوالين العين له أكتر من سبب، والكشف بيحدد العلاج الأنسب.',['فيلر','ترطيب عميق'],'فيلر وبوتوكس'],
+ spots:['تصبغات وبهتان','جلسات تقشير وترطيب بتوحّد اللون وترجّع النضارة.',['هيدرافيشل','LED'],'هيدرافيشل'],
+ hair:['شعر زائد','ليزر دايود آمن بيوفر عليك الحلاقة والشمع على المدى الطويل.',['ليزر دايود'],'إزالة الشعر بالليزر'],
+ acne:['حب الشباب وآثاره','برنامج متكامل بيهدّي الالتهاب ويقلل الآثار حسب نوع بشرتك.',['تنظيف عميق','برنامج علاجي'],'حب الشباب والآثار']};
+ const box=$('#sres');
+ $$('.hs').forEach(g=>g.addEventListener('click',()=>{const m=MAP[g.dataset.k];$$('.hs').forEach(x=>x.classList.toggle('on',x===g));
+  box.innerHTML=`<p class="eyebrow">منطقة مختارة</p><h3>${esc(m[0])}</h3><p>${esc(m[1])}</p><div class="chips2">${m[2].map(x=>`<span>${esc(x)}</span>`).join('')}</div><button class="btn" type="button" data-srv="${esc(m[3])}">احجز استشارة</button>`;
+  box.classList.remove('pop');void box.offsetWidth;box.classList.add('pop');try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}}));
+ const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target)}}));$$('#skin .reveal').forEach(el=>io2.observe(el));})();
+
+</script>
+</body>
+</html>
