@@ -410,11 +410,42 @@ $('#stBtn').onclick=openForm;$('#gStart').onclick=openForm;$('#shSt').onclick=op
 .row{display:flex;gap:14px;align-items:flex-end}.row ul{flex:1;min-width:0}
 .row figure{width:92px;flex:none;margin:0;text-align:center}.row img{width:92px;height:118px;object-fit:cover;object-position:top;border-radius:999px 999px 8px 8px;border:1px solid rgba(213,180,124,.45);display:block}.row figcaption{font-size:11px;color:var(--muted);margin-top:4px}
 </style>
+<style>
+/* شعاع الشمس عند دخول المحل + دعوة السحب */
+#ray{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3}
+#ray .rg{position:absolute;inset:0;opacity:0;mix-blend-mode:screen}
+#ray .beam{position:absolute;top:-22%;right:-14%;width:78%;height:132%;transform-origin:85% 0;transform:rotate(34deg) scaleY(0);
+ background:linear-gradient(90deg,transparent,rgba(226,170,70,.10) 18%,rgba(255,206,110,.34) 34%,rgba(226,170,70,.08) 45%,rgba(255,214,128,.46) 57%,rgba(226,170,70,.12) 66%,rgba(255,196,96,.24) 78%,transparent);
+ -webkit-mask:linear-gradient(#000 62%,transparent);mask:linear-gradient(#000 62%,transparent);filter:blur(9px)}
+#ray .sun{position:absolute;top:-90px;right:-90px;width:260px;height:260px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,199,92,.6),rgba(214,150,60,.18) 55%,transparent)}
+#ray .pool{position:absolute;left:-10%;right:-10%;bottom:8%;height:34%;background:radial-gradient(closest-side,rgba(226,170,78,.2),transparent)}
+#ray i{position:absolute;width:3px;height:3px;border-radius:50%;background:#ffd98a;box-shadow:0 0 7px 2px rgba(255,200,100,.55);opacity:0}
+#ray.go .rg{animation:rayIn 4.2s ease-out forwards}
+#ray.go .beam{animation:beam 4.2s cubic-bezier(.3,.6,.2,1) forwards}
+#ray.go i{animation:mote var(--t) ease-in-out var(--w) infinite}
+@keyframes rayIn{0%{opacity:0}18%{opacity:1}68%{opacity:1}100%{opacity:.5}}
+@keyframes beam{0%{transform:rotate(27deg) scaleY(0)}30%{transform:rotate(31deg) scaleY(1)}75%{transform:rotate(45deg) scaleY(1)}100%{transform:rotate(39deg) scaleY(1)}}
+@keyframes mote{0%{opacity:0;transform:translate(0,0)}30%{opacity:.9}100%{opacity:0;transform:translate(-26px,54px)}}
+/* اللمعة على الكلام وقت ما الشعاع يعدي */
+.hero.lit h1 .en,.hero.lit h1 .en em,.hero.lit h1 .ar{--c:var(--ink);background:linear-gradient(100deg,var(--c) 40%,#ffcf66 47%,#fff0c4 50%,#ffcf66 53%,var(--c) 60%) 100% 0/320% 100% no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:glint 2.2s ease-in-out 1s both}
+.hero.lit h1 .en{padding:0 6px .1em 0}
+.hero.lit h1 .en em,.hero.lit h1 .ar{--c:var(--gold2)}
+.hero.lit h1 .ar{animation-delay:1.5s;padding-bottom:.15em}
+@keyframes glint{0%{background-position:100% 0}100%{background-position:0 0}}
+.cue{display:flex!important;flex-direction:column;align-items:center;gap:8px;margin-top:14px;color:var(--gold2);font-size:14px;font-weight:600;letter-spacing:.02em;opacity:0;transition:opacity .7s}
+.cue.on{opacity:1}
+.cue .thread{position:relative;width:1px;height:40px;background:linear-gradient(transparent,var(--gold2) 30%,var(--gold2) 70%,transparent)}
+.cue .thread::after{content:"";position:absolute;left:-3px;bottom:0;width:7px;height:7px;border-radius:50%;background:#ffd98a;box-shadow:0 0 10px 3px rgba(255,200,100,.7);animation:swipe 1.8s cubic-bezier(.4,0,.3,1) infinite}
+@keyframes swipe{0%{transform:translateY(0);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translateY(-34px);opacity:0}}
+@media(max-height:720px){.cue{flex-direction:row-reverse;justify-content:center;gap:10px;margin-top:6px;font-size:13px}.cue .thread{height:22px}@keyframes swipe{0%{transform:translateY(0);opacity:0}20%,80%{opacity:1}100%{transform:translateY(-16px);opacity:0}}}
+@media(prefers-reduced-motion:reduce){#ray .rg{opacity:.45}#ray .beam{transform:rotate(39deg)}#ray i{display:none}.hero.lit h1 *{animation:none!important}.cue .thread::after{animation:none}}
+</style>
 <div id="land">
  <div class="lbar"><b>VITRINE</b><span class="sp"></span><button class="pill" id="lMenu">≡ القائمة</button></div>
  <div class="intro" id="intro"><div class="stick">
   <div class="shop" id="shop"><div class="floor"></div><div class="win"><div class="leaf a" id="lfa"></div><div class="leaf b" id="lfb"></div></div><canvas id="dust"></canvas></div>
-  <div class="hero" id="hero"><div class="eb">WEBSITES · STORES</div><h1><span class="en">Your work deserves <em>a window.</em></span><span class="ar">شغلك يستاهل فاترينة.</span></h1><p>تصميم ومواقع ومتاجر وأتمتة بسيطة لبزنس عايز يبان ويبيع.</p><div class="cue">انزل وادخل ↓</div></div>
+  <div id="ray" aria-hidden="true"><div class="rg"><div class="sun"></div><div class="beam"></div><div class="pool"></div></div></div>
+  <div class="hero" id="hero"><div class="eb">WEBSITES · STORES</div><h1><span class="en">Your work deserves <em>a window.</em></span><span class="ar">شغلك يستاهل فاترينة.</span></h1><p>تصميم ومواقع ومتاجر وأتمتة بسيطة لبزنس عايز يبان ويبيع.</p><div class="cue" id="cue"><span class="thread"></span><span id="cueTx">اسحب لفوق وادخل</span></div></div>
   <div class="flood" id="flood"></div>
   <div class="inside" id="inside"><span class="en">We're open.</span><h2>اتفضل، إحنا فاتحين.</h2><p>هنا الموقع بيتبني على مقاس شغلك.</p></div>
  </div></div>
@@ -499,12 +530,12 @@ const dc=$('#dust'),dx=dc.getContext('2d');dc.width=560;dc.height=690;
 const frame=Array.from({length:420},(_,i)=>{const t=i/420,W=400,H=530,l=80,top=80,r=W/2,side=H-r,len=side*2+Math.PI*r,d=t*len;let X,Y;
  if(d<side){X=l;Y=top+H-d}else if(d<side+Math.PI*r){const a=Math.PI+(d-side)/r;X=l+r+r*Math.cos(a);Y=top+r+r*Math.sin(a)}else{X=l+W;Y=top+r+(d-side-Math.PI*r)}
  return{tx:X+(Math.random()-.5)*9,ty:Y+(Math.random()-.5)*9,x:Math.random()*560,y:Math.random()*690,p:Math.random()*7}});
-let cur=0,prog=0;
+let cur=0,prog=0,peek=0;
 function onScroll(){const vh=L.clientHeight;prog=cl(L.scrollTop/($('#intro').offsetHeight-vh));
- const open=reduce?1:ease(cl((prog-.06)/.34)),zoom=ease(cl((prog-.34)/.42));
+ const open=reduce?1:Math.max(ease(cl((prog-.06)/.34)),peek*.17),zoom=ease(cl((prog-.34)/.42));
  $('#lfa').style.transform=`rotateY(${-105*open}deg)`;$('#lfb').style.transform=`rotateY(${105*open}deg)`;
  $('#shop').style.transform=`translate(-50%,-50%) translateY(${zoom*16*vh/100}px) scale(${1+(reduce?0:zoom*11)})`;
- $('#hero').style.opacity=1-cl(prog/.16);dc.style.opacity=1-cl((prog-.3)/.15);
+ $('#hero').style.opacity=1-cl(prog/.16);$('#ray').style.opacity=1-cl(prog/.24);if(L.scrollTop>24)cueDone();dc.style.opacity=1-cl((prog-.3)/.15);
  $('#flood').style.opacity=cl((prog-.64)/.14);$('#inside').style.opacity=cl((prog-.76)/.1);
  $('.lbar').style.opacity=prog>.62&&L.scrollTop<$('#intro').offsetHeight-40?0:1;
  const r=say.getBoundingClientRect(),q=cl((vh*.85-r.top)/(r.height+vh*.25));words.forEach((w,i)=>w.classList.toggle('on',i<q*words.length));
@@ -514,8 +545,21 @@ L.addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',o
  if(prog<.46){dx.clearRect(0,0,560,690);frame.forEach(p=>{p.x+=(p.tx-p.x)*(reduce?1:.045);p.y+=(p.ty-p.y)*(reduce?1:.045);const a=.55+.45*Math.sin(t/500+p.p);dx.fillStyle=`rgba(243,220,155,${a})`;dx.fillRect(p.x,p.y,3.4,3.4)})}
  morphDraw(t)})();
 
-const enter=()=>{L.classList.add('off');showGrid(true)};
-window.showLand=()=>{L.classList.remove('off');L.scrollTop=0;onScroll()};
+/* دخول المحل: الشعاع، بعده دعوة السحب، ولو فضل واقف الباب يوارب سِنّة */
+const ray=$('#ray'),cue=$('#cue'),stick=$('#intro .stick');let tm=[],praf=0;
+if(matchMedia('(pointer:fine)').matches)$('#cueTx').textContent='انزل بالماوس وادخل';
+for(let i=0;i<16;i++){const m=document.createElement('i');m.style.cssText=`left:${30+Math.random()*64}%;top:${6+Math.random()*58}%;--t:${3+Math.random()*3}s;--w:${.6+Math.random()*3}s`;ray.firstElementChild.append(m)}
+function stopPeek(){cancelAnimationFrame(praf);peek=0;stick.style.transform=''}
+function cueDone(){tm.forEach(clearTimeout);tm=[];cue.classList.remove('on');stopPeek()}
+function doPeek(){if(L.classList.contains('off')||L.scrollTop>2||document.querySelector('#packs.on'))return;const s=performance.now();
+ (function f(t){const k=cl((t-s)/1300),v=Math.sin(Math.PI*k);peek=v;stick.style.transform=`translateY(${-34*v}px)`;onScroll();if(k<1)praf=requestAnimationFrame(f);else stopPeek()})(s)}
+function enterLight(){cueDone();ray.classList.remove('go');$('#hero').classList.remove('lit');void ray.offsetWidth;ray.classList.add('go');$('#hero').classList.add('lit');
+ tm=[setTimeout(()=>cue.classList.add('on'),reduce?0:2600)];if(!reduce)tm.push(setTimeout(doPeek,6600),setTimeout(doPeek,12500))}
+L.addEventListener('touchstart',()=>{tm.slice(1).forEach(clearTimeout);stopPeek();onScroll()},{passive:true});
+const boot=$('#boot');if(boot.classList.contains('off'))enterLight();else new MutationObserver((_,o)=>{if(boot.classList.contains('off')){o.disconnect();enterLight()}}).observe(boot,{attributes:true});
+
+const enter=()=>{cueDone();L.classList.add('off');showGrid(true)};
+window.showLand=()=>{L.classList.remove('off');L.scrollTop=0;onScroll();enterLight()};
 $('#lWork').onclick=enter;$('#lWork2').onclick=enter;$('#lPacks').onclick=openPacks;$('#lStart').onclick=openForm;$('#lMenu').onclick=openMenu;
 $('#top .brand').onclick=()=>showLand();$('#top .brand').style.cursor='pointer';
 onScroll();
