@@ -458,11 +458,19 @@ $('#stBtn').onclick=openForm;$('#gStart').onclick=openForm;$('#shSt').onclick=op
 #land .stage{background:linear-gradient(rgba(17,14,11,.95) 80%,transparent)}
 @media(prefers-reduced-motion:reduce){#land .pane.shine::after{animation:none}}
 </style>
+<style>
+/* فيديو جوه الباب: بيتحرك مع السحب */
+#dv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s;pointer-events:none}
+#dv.ok{opacity:1}
+.win.vid::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(90% 70% at 50% 50%,rgba(255,200,100,.12),rgba(10,8,5,.35))}
+.flood.vid{background:rgba(10,8,5,.5)}
+.inside.vid{color:var(--ink);text-shadow:0 2px 24px rgba(0,0,0,.7)}
+</style>
 <div id="land">
  <img id="wm" alt="" aria-hidden="true">
  <div class="lbar"><b>VITRINE</b><span class="sp"></span><button class="pill" id="lMenu">≡ القائمة</button></div>
  <div class="intro" id="intro"><div class="stick">
-  <div class="shop" id="shop"><div class="floor"></div><div class="win"><div class="leaf a" id="lfa"></div><div class="leaf b" id="lfb"></div></div><canvas id="dust"></canvas></div>
+  <div class="shop" id="shop"><div class="floor"></div><div class="win"><video id="dv" muted playsinline preload="auto" tabindex="-1" aria-hidden="true"></video><div class="leaf a" id="lfa"></div><div class="leaf b" id="lfb"></div></div><canvas id="dust"></canvas></div>
   <div id="ray" aria-hidden="true"><div class="rg"><div class="sun"></div><div class="beam"></div><div class="pool"></div></div></div>
   <div class="hero" id="hero"><div class="eb">WEBSITES · STORES</div><h1><span class="en">Your work deserves <em>a window.</em></span><span class="ar">شغلك يستاهل فاترينة.</span></h1><p>تصميم ومواقع ومتاجر وأتمتة بسيطة لبزنس عايز يبان ويبيع.</p><div class="cue" id="cue"><span class="thread"></span><span id="cueTx">اسحب لفوق وادخل</span></div></div>
   <div class="flood" id="flood"></div>
@@ -552,12 +560,17 @@ const dc=$('#dust'),dx=dc.getContext('2d');dc.width=560;dc.height=690;
 const frame=Array.from({length:420},(_,i)=>{const t=i/420,W=400,H=530,l=80,top=80,r=W/2,side=H-r,len=side*2+Math.PI*r,d=t*len;let X,Y;
  if(d<side){X=l;Y=top+H-d}else if(d<side+Math.PI*r){const a=Math.PI+(d-side)/r;X=l+r+r*Math.cos(a);Y=top+r+r*Math.sin(a)}else{X=l+W;Y=top+r+(d-side-Math.PI*r)}
  return{tx:X+(Math.random()-.5)*9,ty:Y+(Math.random()-.5)*9,x:Math.random()*560,y:Math.random()*690,p:Math.random()*7}});
+/* فيديو الباب: الوقت مربوط بالسحب */
+const dv=$('#dv');let dvT=-1;
+dv.addEventListener('loadeddata',()=>{dv.classList.add('ok');$('.win').classList.add('vid');$('#flood').classList.add('vid');$('#inside').classList.add('vid');dvT=-2;onScroll()});
+dv.src='assets/door.mp4';
+function dvSeek(p){if(!dv.classList.contains('ok')||!dv.duration)return;const t=reduce?0:dv.duration*.985*cl((p-.05)/.5);if(Math.abs(t-dvT)>.04&&!dv.seeking){dvT=t;try{dv.currentTime=t}catch(e){}}}
 let cur=0,prog=0,peek=0;
 function onScroll(){const vh=L.clientHeight;prog=cl(L.scrollTop/($('#intro').offsetHeight-vh));
  const open=reduce?1:Math.max(ease(cl((prog-.06)/.34)),peek*.17),zoom=ease(cl((prog-.34)/.42));
  $('#lfa').style.transform=`rotateY(${-105*open}deg)`;$('#lfb').style.transform=`rotateY(${105*open}deg)`;
  $('#shop').style.transform=`translate(-50%,-50%) translateY(${zoom*16*vh/100}px) scale(${1+(reduce?0:zoom*11)})`;
- $('#hero').style.opacity=1-cl(prog/.16);$('#ray').style.opacity=1-cl(prog/.24);$('#wm').style.opacity=.13*cl((L.scrollTop-$('#intro').offsetHeight+vh*.7)/(vh*.6));if(L.scrollTop>24)cueDone();dc.style.opacity=1-cl((prog-.3)/.15);
+ dvSeek(Math.max(prog,peek*.1));$('#hero').style.opacity=1-cl(prog/.16);$('#ray').style.opacity=1-cl(prog/.24);$('#wm').style.opacity=.13*cl((L.scrollTop-$('#intro').offsetHeight+vh*.7)/(vh*.6));if(L.scrollTop>24)cueDone();dc.style.opacity=1-cl((prog-.3)/.15);
  $('#flood').style.opacity=cl((prog-.64)/.14);$('#inside').style.opacity=cl((prog-.76)/.1);
  $('.lbar').style.opacity=prog>.62&&L.scrollTop<$('#intro').offsetHeight-40?0:1;
  const r=say.getBoundingClientRect(),q=cl((vh*.85-r.top)/(r.height+vh*.25));words.forEach((w,i)=>w.classList.toggle('on',i<q*words.length));
